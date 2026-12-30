@@ -26,6 +26,7 @@
           :disabled="disabled"
           :rows="rows"
           class="app-input__field app-input__field--textarea"
+          :class="{ 'app-input__field--no-resize': !resizable }"
       />
 
       <input
@@ -116,6 +117,11 @@ const props = defineProps({
   mask: {
     type: String,
     default: null
+  },
+
+  resizable: {
+    type: Boolean,
+    default: false
   }
 });
 
@@ -174,7 +180,7 @@ const handleInput = (event) => {
 <style scoped>
 .app-input {
   display: flex;
-  gap: 7px;
+  gap: 10px;
   width: 100%;
 }
 
@@ -197,9 +203,8 @@ const handleInput = (event) => {
 }
 
 .app-input__label {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 300;
-  opacity: 0.7;
 }
 
 .app-input__container {
@@ -267,7 +272,7 @@ const handleInput = (event) => {
 
   cursor: pointer;
 
-  opacity: 0.4;
+  opacity: 0.6;
 
   white-space: nowrap;
 }
@@ -281,5 +286,9 @@ const handleInput = (event) => {
   min-height: 100px;
   font-family: inherit;
   line-height: 1.4;
+}
+
+.app-input__field--no-resize {
+  resize: none;
 }
 </style>

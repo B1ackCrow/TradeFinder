@@ -10,7 +10,7 @@ public class ProductRepository : RepositoryBase, IProductRepository
     {
         _connectionFactory = connectionFactory;
     }
-
+    
     public async Task<Guid> Create(Product product)
     {
         const string sql = """
@@ -190,6 +190,48 @@ public class ProductRepository : RepositoryBase, IProductRepository
         return (bool)result!;
     }
 
+    public async Task<List<Product>> Search(string query, int limit)
+    {
+        const string sql = """
+                           SELECT
+                               id,
+                               name,
+                               image,
+                               okpd2_code,
+                               classifier_code,
+                               unit,
+                               parent_product_id
+                           FROM catalog.products
+                           WHERE name ILIKE '%' || @Query || '%'
+                           ORDER BY
+                               CASE
+                                   WHEN name ILIKE @Query || '%' THEN 0
+                                   ELSE 1
+                               END,
+                               name
+                           LIMIT @Limit;
+                           """;
+
+        await using var connection = _connectionFactory.Create();
+        await connection.OpenAsync();
+
+        await using var command = new NpgsqlCommand(sql, connection);
+
+        command.Parameters.AddWithValue("Query", query);
+        command.Parameters.AddWithValue("Limit", limit);
+
+        await using var reader = await command.ExecuteReaderAsync();
+
+        List<Product> result = new();
+
+        while (await reader.ReadAsync())
+        {
+            result.Add(ReadProduct(reader));
+        }
+
+        return result;
+    }
+    
     private static Product ReadProduct(NpgsqlDataReader reader)
     {
         return new Product

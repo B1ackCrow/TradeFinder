@@ -1,5 +1,6 @@
 <template>
-  <div class="app">
+  <router-view v-if="route.meta.layout === 'catalog'"/>
+  <div v-else class="app">
     <header-component/>
 
     <main class="container">
@@ -12,9 +13,12 @@
 </template>
 
 <script setup>
+import { useRoute } from 'vue-router'
 import FooterComponent from './components/global-components/FooterComponent.vue'
 import HeaderComponent from './components/global-components/HeaderComponent.vue'
 import CookieComponent from "@/components/global-components/CookieComponent.vue";
+
+const route = useRoute()
 </script>
 
 <style>

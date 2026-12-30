@@ -39,8 +39,6 @@ create table catalog.company_contacts (
 create index idx_company_contacts_company_id on catalog.company_contacts using btree(company_id);
 create index idx_company_contacts_company_contact_type_id on catalog.company_contacts using btree(company_contact_type_id);
 
-
-
 create table catalog.products (
     id uuid DEFAULT gen_random_uuid() NOT NULL,
     name text not null,
@@ -51,6 +49,9 @@ create table catalog.products (
     constraint fkey_products_parent_id foreign key (parent_product_id) references catalog.products(id) on delete restrict 
 );
 create index idx_products_parent on catalog.products(parent_product_id);
+CREATE INDEX idx_products_name_trgm
+    ON catalog.products
+        USING gin (name gin_trgm_ops);
 ALTER TABLE catalog.products
     ADD COLUMN okpd2_code text NULL,
     ADD COLUMN classifier_code text NULL,

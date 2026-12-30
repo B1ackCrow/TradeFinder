@@ -54,4 +54,13 @@ public interface IProductRepository
     /// иначе <see langword="false"/>.
     /// </returns>
     Task<bool> ExistsByName(Guid id, string name);
+
+    /// <summary>
+    /// Ведет поиск по продукции и возвращает список найденных
+    /// </summary>
+    /// <param name="query">Строка поиска</param>
+    /// <param name="limit">Лимит поиска</param>
+    /// <returns></returns>
+    Task<List<Product>> Search(string query, int limit);
+
 }

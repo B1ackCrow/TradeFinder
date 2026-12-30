@@ -18,13 +18,14 @@ public class ProductsController : ControllerBase
         _productService = productService;
     }
 
-    [HttpPost("import-from-json")]
-    public async Task<IActionResult> ImportFromJson(string filePath)
+    [HttpGet("search")]
+    public async Task<IActionResult> Search(string query, int limit = 10)
     {
         try
         {
-            await _productService.ImportFromJson(filePath);
-            return Ok();
+            var result = await _productService.Search(query, limit);
+        
+            return Ok(result);   
         }
         catch (Exception ex)
         {

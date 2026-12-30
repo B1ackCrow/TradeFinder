@@ -9,13 +9,14 @@ import AdministrationView from "@/views/AdministrationView.vue";
 const router = createRouter({
     history: createWebHistory(),
     routes: [
-        // {
-        //     path: '/',
-        //     name: 'home',
-        //     component: HomeView
-        // },
         {
             path: '/',
+            name: 'home',
+            component: HomeView,
+            meta: { layout: 'catalog' }
+        },
+        {
+            path: '/administration',
             name: 'administration',
             component: AdministrationView
         },

@@ -4,6 +4,7 @@ using SkiaSharp;
 using TradeFinder.Contracts.Product;
 using TradeFinder.DataManager;
 using System.Text.Json;
+using Microsoft.Extensions.Logging;
 
 
 namespace TradeFinder.Business.Product;
@@ -17,6 +18,33 @@ public class ProductService
     {
         _productRepository = productRepository;
         _environment = environment;
+    }
+
+    public async Task<List<DataManager.Product>> Search(string query, int limit)
+    {
+        if (string.IsNullOrWhiteSpace(query))
+        {
+            return new List<DataManager.Product>();
+        }
+        
+        query = query.Trim();
+
+        if (query.Length < 2)
+        {
+            return new List<DataManager.Product>();
+        }
+
+        if (limit <= 0)
+        {
+            limit = 10;
+        }
+
+        if (limit > 50)
+        {
+            limit = 50;
+        }
+        
+        return await _productRepository.Search(query, limit);
     }
     
     public async Task ImportFromJson(string filePath)
